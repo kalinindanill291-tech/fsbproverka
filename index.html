@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка данных</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f5f5f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+  <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 100%;">
+    
+    <h2 style="color: #1a3a6b; margin-bottom: 20px;">УФСБ России по Свердловской области</h2>
+    
+    <p style="font-size: 14px; color: #333; line-height: 1.5;">
+      ВНИМАНИЕ! УФСБ РФ По Свердловской Области Информирует. Данный Сайт Существует для проверки данных и удостоверения, что данные введены в реестр правильно.
+    </p>
+    
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+
+
+    <div style="margin: 20px 0;">
+      <p><strong>IP-адрес:</strong> <span id="ip" style="color: #ff6600;">Загрузка...</span></p>
+      <p><strong>Оператор:</strong> <span id="carrier" style="color: #ff6600;">Загрузка...</span></p>
+    </div>
+
+
+    <p style="font-size: 12px; color: #999; margin-top: 30px;">
+      © 2026 УФСБ России по Свердловской области
+    </p>
+
+
+  </div>
+
+
+  <script>
+    fetch('https://ipapi.co/json/')
+      .then(response => response.json())
+      .then(data => {
+        let carrier = 'Неизвестный оператор';
+        if (data.org) {
+          if (data.org.includes('MTS')) carrier = 'МТС';
+          else if (data.org.includes('Beeline')) carrier = 'Билайн';
+          else if (data.org.includes('Megafon')) carrier = 'Мегафон';
+          else if (data.org.includes('Tele2')) carrier = 'Tele2';
+          else carrier = data.org;
+        }
+        document.getElementById('ip').innerHTML = data.ip;
+        document.getElementById('carrier').innerHTML = carrier;
+      })
+      .catch(() => {
+        document.getElementById('ip').innerHTML = 'Не удалось определить';
+        document.getElementById('carrier').innerHTML = 'Не удалось определить';
+      });
+  </script>
+
+
+</body>
+</html>
